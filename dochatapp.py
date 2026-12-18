@@ -1,5 +1,4 @@
-%pip install -qU langchain langchain-community langchain-text-splitters langchain-huggingface sentence-transformers langchain-chroma langchain-google-genai gradio pypdf python-dotenv
-import os
+
 import gradio as gr
 
 from dotenv import load_dotenv

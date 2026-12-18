@@ -1,7 +1,7 @@
 %pip install -qU langchain langchain-community langchain-text-splitters langchain-huggingface sentence-transformers langchain-chroma langchain-google-genai gradio pypdf python-dotenv
 import os
 import gradio as gr
-from google.colab import userdata
+
 from dotenv import load_dotenv
 
 from langchain_community.document_loaders import PyPDFLoader
@@ -16,7 +16,7 @@ load_dotenv()
 # 1. API KEY CONFIGURATION
 # --------------------------------------------------
 
-os.environ["GEMINI_API_KEY"] = userdata.get("GEMINI_API_KEY")
+
 apikey = os.getenv("GEMINI_API_KEY")
 
 if not apikey:
@@ -361,7 +361,7 @@ with gr.Blocks(
 # --------------------------------------------------
 
 if __name__ == "__main__":
-
     demo.queue().launch(
-        share=True
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 10000))
     )
